@@ -64,7 +64,7 @@ def categorize_with_ai(description):
     # rate-limit, network failure, bad output, etc
     return {
         "category": "Unknown",
-        "reason": f"AI step failed after {MAX_ATTEMPTS} attempts, needs human review: {last_error}",
+        "reason": f"AI step failed after {attempt} attempts, needs human review: {last_error}",
         "source": "ai_error",
     }
 
@@ -78,7 +78,6 @@ def parse_transaction_response(response_text):
     except ValidationError as error:
         raise ValueError(f"The model returned invalid output: {error}")
     return result.model_dump()  # converts the Pydantic object to a normal dictionary
-
 
 
 def categorize_transaction(description):
