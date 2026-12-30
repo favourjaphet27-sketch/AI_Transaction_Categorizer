@@ -48,9 +48,10 @@ You'll need Python and PostgreSQL installed.
    - `GEMINI_API_KEY`
    - `DATABASE_URL`
    - `TEST_DATABASE_URL`
+   - `API_KEY` (any long random string, sent in the `X-API-Key` header)
 4. Create the tables: `alembic upgrade head`
 5. Start the server: `python -m uvicorn main:app --reload`
-6. Open http://127.0.0.1:8000/docs and try it out
+6. Open http://127.0.0.1:8000/docs, click **Authorize** and enter your `API_KEY`
 
 ## Running the tests
 
@@ -60,7 +61,9 @@ The tests never call the real AI, so they cost nothing. They run on the test dat
 
 ## Checking the AI
 
-`python run_eval.py` runs 25 transactions I labelled myself and shows what it got right and wrong. It uses about 15 AI requests, and the free Gemini tier only gives me 20 a day, so I don't run it often.
+`python run_eval.py` runs 25 transactions I labelled myself and shows what it got right and wrong. It uses about 17 AI requests, and the free Gemini tier only gives me 20 a day, so I don't run it often.
+Latest result: 25/25 correct (8 by rules, 17 by AI, no failed calls).
+This is a small test set, so it doesn't show how accurate the app is on real bank data.
 
 ## Things worth knowing
 
@@ -70,7 +73,6 @@ The tests never call the real AI, so they cost nothing. They run on the test dat
 
 ## Not built yet
 
-- No login on the endpoints
 - Only 5 spending categories, so nothing for income, transfers or fees
 - The AI only sees the description, not the amount
 - No way to upload a whole bank statement yet
