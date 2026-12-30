@@ -21,10 +21,11 @@ from service import (
     correct_suggestion_service,
     process_transaction,
 )
+from auth import require_api_key
 from categories import status
 from db import get_db
 
-app = FastAPI()
+app = FastAPI(dependencies=[Depends(require_api_key)])
 
 
 @app.exception_handler(SuggestionNotReviewableError)
